@@ -255,6 +255,360 @@
       background: #f0ffed;
   }
 
+/* Nova Paribahan Section */
+
+  .ticket-section {
+      padding: 65px 0 75px;
+      background: #f7f8f8;
+      border-top: 1px solid #1dd100;
+      border-radius: 45px 45px 0 0;
+  }
+
+
+  /* Bus Information */
+
+  .bus-information {
+      display: grid;
+      grid-template-columns: 1fr 175px;
+      align-items: center;
+      gap: 25px;
+      padding: 28px;
+      background: white;
+      border-radius: 16px;
+      margin-bottom: 18px;
+  }
+
+  .bus-details {
+      min-width: 0;
+  }
+
+  .bus-route {
+      border-top: 1px dashed #e5e7eb;
+      border-bottom: 1px dashed #e5e7eb;
+  }
+
+  .bus-info-tag {
+      padding: 9px 12px;
+      background: #f7f8f8;
+      border-radius: 6px;
+      color: #555;
+      font-size: 11px;
+  }
+
+  .bus-fare {
+      min-height: 150px;
+      border-left: 2px dashed #1dd100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+  }
+
+  /* Booking Container */
+
+  .booking-container {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 30px;
+      padding: 28px;
+      background: white;
+      border-radius: 16px;
+  }
+
+  .seat-section {
+      min-width: 0;
+      padding-right: 25px;
+      border-right: 1px dashed #d1d5db;
+  }
+
+  .summary-section {
+      min-width: 0;
+  }
+
+  /* Seat Grid */
+
+  .seat-grid {
+      display: grid;
+      grid-template-columns: 32px repeat(2, minmax(0, 1fr)) 22px repeat(2, minmax(0, 1fr));
+      align-items: center;
+      gap: 12px 10px;
+  }
+
+  .seat-row-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #777;
+      font-size: 12px;
+  }
+
+  .seat-button {
+      width: 100%;
+      min-width: 0;
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 7px;
+      background: #f7f8f8;
+      color: #777;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+  }
+
+  .seat-button:hover:not(:disabled) {
+      background: #e8fbe6;
+  }
+
+  .seat-button.selected {
+      background: #1dd100;
+      color: white;
+  }
+  .seat-button.booked {
+    background: #d1d5db;
+    color: #777;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+  /* Booking Summary */
+
+
+  .seat-status {
+      min-height: 30px;
+  }
+
+  .seat-status {
+      min-height: 50px;
+      padding: 10px 0;
+      border-top: 1px dashed #d1d5db;
+      border-bottom: 1px dashed #d1d5db;
+  }
+
+  .summary-table {
+      padding: 13px;
+      background: #f7f8f8;
+      border-radius: 9px;
+      font-size: 12px;
+  }
+
+  .summary-discount {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      color: #159d00;
+      font-size: 14px;
+      font-weight: 700;
+  }
+
+  .summary-discount.hidden {
+      display: none;
+  }
+
+  .grand-total {
+      display: flex;
+      justify-content: space-between;
+      margin: 22px 0 5px;
+      font-size: 14px;
+      font-weight: 700;
+  }
+
+
+  .summary-table {
+      padding: 13px;
+      background: #f7f8f8;
+      border-radius: 9px;
+      font-size: 12px;
+  }
+
+  .summary-heading {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed #d1d5db;
+      font-weight: 700;
+  }
+
+  .seat-count {
+      background: #1dd100;
+      color: white;
+      border-radius: 20px;
+      padding: 2px 8px;
+      margin-left: 4px;
+  }
+
+  .selected-seat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      padding: 10px 0;
+      color: #666;
+      border-bottom: none;
+  }
+
+  .selected-seat-row span:last-child {
+      text-align: right;
+  }
+
+  .summary-total {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 13px;
+      margin-top: 5px;
+      border-top: 1px dashed #d1d5db;
+      font-size: 14px;
+      font-weight: 700;
+  }
+
+  .summary-discount {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      color: #159d00;
+      font-weight: 700;
+  }
+
+  /* Coupon Form */
+
+  .coupon-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 15px;
+      padding: 5px;
+      background: white;
+      border-radius: 9px;
+  }
+
+  .coupon-form .coupon-input {
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+      height: 38px;
+      padding: 0 12px;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      background: transparent;
+      font-size: 12px;
+  }
+
+  .coupon-form .coupon-input:focus {
+      border: none;
+      outline: none;
+      box-shadow: none;
+  }
+
+  .coupon-button {
+      min-height: 38px;
+      padding: 0 22px;
+      border: none;
+      border-radius: 7px;
+      background: #1dd100;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+  }
+  .coupon-button:hover{
+        border: none;
+
+  }
+
+  .coupon-button:disabled {
+      background: #d1d5db;
+      cursor: not-allowed;
+  }
+
+  .coupon-form.coupon-hidden {
+      display: none;
+  }
+
+  .grand-total {
+      display: flex;
+      justify-content: space-between;
+      margin: 22px 0;
+      font-size: 14px;
+      font-weight: 700;
+  }
+
+  /* Passenger Form */
+
+  .passenger-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+  }
+
+  .passenger-form label {
+      display: block;
+      margin-bottom: 8px;
+      color: #030712;
+      font-size: 12px;
+      font-weight: 700;
+  }
+
+  /* Next Button */
+
+  .next-button {
+      width: 100%;
+      min-height: 45px;
+      margin-top: 22px;
+      border-radius: 8px;
+      background: #1dd100;
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+  }
+
+  .next-button:disabled {
+      background: #d1d5db;
+      cursor: not-allowed;
+  }
+
+  /* Success Modal */
+
+  .success-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.55);
+  }
+
+  .success-modal.show {
+      display: flex;
+  }
+
+  .success-content {
+      width: 100%;
+      max-width: 450px;
+      padding: 40px 30px;
+      border-radius: 20px;
+      background: white;
+      text-align: center;
+  }
+
+  .continue-button {
+      width: 100%;
+      min-height: 45px;
+      margin-top: 28px;
+      border-radius: 25px;
+      background: #1dd100;
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+}
+
   /* Footer */
   .footer {
     background: #030712;
@@ -326,6 +680,12 @@
       border-radius: 18px;
     }
 
+    .hero-title {
+    font-size: 50px;
+    font-weight: 700;
+    line-height: 1.12;
+    }
+
     .stats-wrap {
       width: 95%;
       gap: 10px;
@@ -368,6 +728,49 @@
       font-size: 19px;
     }
 
+    .ticket-section {
+        padding: 50px 0;
+        border-radius: 30px 30px 0 0;
+    }
+
+    .bus-information {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .bus-fare {
+        min-height: auto;
+        padding-top: 20px;
+        border-left: none;
+        border-top: 2px dashed #1dd100;
+    }
+
+    .booking-container {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 30px;
+    }
+
+    .seat-section {
+        padding-right: 0;
+        padding-bottom: 28px;
+        border-right: none;
+        border-bottom: 1px dashed #d1d5db;
+    }
+
+    .seat-grid {
+        gap: 10px 7px;
+    }
+
+    .seat-button {
+        min-height: 40px;
+        font-size: 11px;
+    }
+
+    .seat-button img {
+        width: 16px;
+        height: 16px;
+    }
     .footer-main {
       padding: 38px 0 30px;
     }
@@ -388,19 +791,25 @@
       display: none;
     }
 
-    .mobile-menu {
-      display: block;
-    }
+    .desktop-nav {
+    display: none;
+  }
 
-    .mobile-nav.is-open {
+  .mobile-menu {
+      display: block;
+  }
+
+  .mobile-nav.is-open {
       display: flex;
       flex-direction: column;
       gap: 15px;
-    }
+  }
 
-    #menu-toggle:checked ~ .mobile-nav {
-        display: flex;
-    }
+  #menu-toggle:checked ~ .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
 
     .hero-banner {
       min-height: 340px;
@@ -463,6 +872,38 @@
       font-size: 22px;
     }
 
+    .ticket-section {
+        padding: 40px 0;
+    }
+
+    .booking-container {
+        padding: 14px;
+    }
+
+    .bus-information {
+        padding: 15px;
+    }
+
+    .seat-grid {
+        grid-template-columns: 24px repeat(2, minmax(0, 1fr)) 12px repeat(2, minmax(0, 1fr));
+        gap: 9px 5px;
+    }
+
+    .seat-button {
+        min-height: 36px;
+        gap: 2px;
+        font-size: 10px;
+    }
+
+    .seat-button img {
+        width: 13px;
+        height: 13px;
+    }
+
+    .success-content {
+        padding: 30px 20px;
+    }
+
     .footer-main {
       padding: 36px 0 28px;
       flex-direction: column;
@@ -489,81 +930,48 @@
 <body>
    
   <!-- Header Section -->
+
   <header class="max-w-6xl mx-auto px-5">
 
-        <!-- Mobile Menu Toggle -->
-        <input type="checkbox" id="menu-toggle" class="hidden">
+      <input type="checkbox" id="menu-toggle" class="hidden">
 
-        <!-- Main Navbar -->
-        <div class="grid grid-cols-[auto_1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center min-h-20 gap-3">
+      <div class="grid grid-cols-[auto_1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center min-h-20 gap-3">
 
-            <!-- Mobile Hamburger -->
-            <label for="menu-toggle"
-                class="md:hidden cursor-pointer text-xl text-[#030712]">
-                <i class="fa-solid fa-bars-staggered"></i>
-            </label>
+          <!-- Mobile Menu Button -->
+          <label for="menu-toggle" class="md:hidden cursor-pointer text-xl text-[#030712]">
+              <i class="fa-solid fa-bars-staggered"></i>
+          </label>
 
-            <!-- Website Logo -->
-            <a href="#home"
-                class="text-xl md:text-2xl font-extrabold text-[#030712] justify-self-center md:justify-self-start">
-                Nova-Ticket
-            </a>
+          <!-- Website Logo -->
+          <a href="#home" class="text-xl md:text-2xl font-extrabold text-[#030712] justify-self-center md:justify-self-start">
+              Nova-Ticket
+          </a>
 
-            <!-- Desktop Navigation -->
-            <nav class="hidden md:flex items-center gap-7">
+          <!-- Desktop Navigation -->
+          <nav class="hidden md:flex items-center gap-7">
+              <a href="#home" class="text-sm text-[#030712] hover:text-[#1dd100]">Home</a>
+              <a href="#about" class="text-sm text-[#030712] hover:text-[#1dd100]">About</a>
+              <a href="#destination" class="text-sm text-[#030712] hover:text-[#1dd100]">Destination</a>
+              <a href="#ticket" class="text-sm text-[#030712] hover:text-[#1dd100]">Search</a>
+          </nav>
 
-                <a href="#home" class="text-sm text-[#030712] hover:text-[#1dd100]">
-                    Home
-                </a>
+          <!-- Bus Button -->
+          <div class="flex items-center justify-end">
+              <a href="#ticket" class="flex items-center gap-2 bg-[#e8fbe6] hover:bg-[#d6f7d2] text-[#1dd100] border border-[#1dd100]/30 rounded-lg px-5 py-3 text-sm font-medium">
+                  <span>Bus</span>
+                  <img src="./images/bus-icon.png" alt="Bus" class="w-5 h-5">
+              </a>
+          </div>
 
-                <a href="#about" class="text-sm text-[#030712] hover:text-[#1dd100]">
-                    About
-                </a>
+      </div>
 
-                <a href="#destination" class="text-sm text-[#030712] hover:text-[#1dd100]">
-                    Destination
-                </a>
-
-                <a href="#search" class="text-sm text-[#030712] hover:text-[#1dd100]">
-                    Search
-                </a>
-
-            </nav>
-
-            <!-- Bus Button -->
-            <div class="flex items-center justify-end">
-
-                <a href="#ticket"
-                    class="flex items-center gap-2 bg-[#e8fbe6] hover:bg-[#d6f7d2] text-[#1dd100] border border-[#1dd100]/30 rounded-lg px-5 py-3 text-sm font-medium">
-                    <span>Bus</span>
-                    <img src="images/bus-icon.png" alt="bus-icon" class="w-5 h-5">
-
-                </a>
-
-            </div>
-
-        </div>
-
-        <!-- Mobile Navigation -->
-        <nav class="mobile-nav hidden flex-col gap-4 pb-5 md:hidden">
-
-            <a href="#home" class="text-sm text-[#030712] hover:text-[#1dd100]">
-                Home
-            </a>
-
-            <a href="#about" class="text-sm text-[#030712] hover:text-[#1dd100]">
-                About
-            </a>
-
-            <a href="#destination" class="text-sm text-[#030712] hover:text-[#1dd100]">
-                Destination
-            </a>
-
-            <a href="#search" class="text-sm text-[#030712] hover:text-[#1dd100]">
-                Search
-            </a>
-
-        </nav>
+      <!-- Mobile Navigation -->
+      <nav class="mobile-nav hidden flex-col gap-4 pb-5 md:hidden">
+          <a href="#home" class="text-sm text-[#030712] hover:text-[#1dd100]">Home</a>
+          <a href="#about" class="text-sm text-[#030712] hover:text-[#1dd100]">About</a>
+          <a href="#destination" class="text-sm text-[#030712] hover:text-[#1dd100]">Destination</a>
+          <a href="#ticket" class="text-sm text-[#030712] hover:text-[#1dd100]">Search</a>
+      </nav>
 
   </header>
 
@@ -574,7 +982,7 @@
         <div>
           <h1 class="hero-title">End-to-End Travel with<br><span>Nova Paribahan</span></h1>
           <p class="hero-description">Book your bus tickets online with ease. Choose your destination, select your preferred seats, and enjoy a comfortable journey with P-Ticket.</p>
-          <a href="#paribahan-section" class="btn rounded-lg px-8 normal-case green-button">Buy Tickets</a>
+          <a href="#ticket" class="btn rounded-lg px-8 normal-case green-button">Buy Tickets</a>
         </div>
       </div>
 
@@ -623,6 +1031,312 @@
         <button class="outline-button" type="button">See All Offers</button>
       </div>
     </section>
+
+
+    <!-- Nova Paribahan Section -->
+    <section id="ticket" class="ticket-section">
+
+        <div class="max-w-6xl mx-auto px-5">
+
+            <!-- Section Heading -->
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-extrabold text-[#030712]">
+                    Nova Paribahan
+                </h2>
+
+                <p class="text-sm text-gray-500 mt-3 max-w-xl mx-auto">
+                    Book your bus tickets easily and enjoy a comfortable journey with P-Ticket.
+                </p>
+            </div>
+
+            <!-- Bus Information -->
+            <div class="bus-information">
+
+                <!-- Bus Details -->
+                <div class="bus-details">
+
+                    <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+
+                        <div class="flex items-center gap-4">
+                            <img src="./images/bus-logo.png" alt="Bus" class="w-14">
+
+                            <div>
+                                <h3 class="text-lg font-bold text-[#030712]">
+                                    Greenline Paribahan
+                                </h3>
+
+                                <p class="text-sm text-gray-500">
+                                    Coach-009-WEB | AC_Business
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 bg-[#e8fbe6] text-[#1dd100] px-4 py-2 rounded-lg text-sm font-semibold">
+                            <img src="./images/seat-green.png" alt="" class="w-5">
+                            <span id="seats-left">40</span> Seats left
+                        </div>
+
+                    </div>
+
+                    <!-- Route Information -->
+                    <div class="bus-route">
+
+                        <div class="flex justify-between items-center py-4 border-b border-dashed border-gray-200">
+                            <span class="text-sm text-gray-500">Route</span>
+                            <strong class="text-sm">Dhaka - Sylhet</strong>
+                        </div>
+
+                        <div class="flex justify-between items-center py-4">
+                            <span class="text-sm text-gray-500">Departure Time</span>
+                            <strong class="text-sm">9:00 PM</strong>
+                        </div>
+
+                    </div>
+
+                    <!-- Boarding Information -->
+                    <div class="flex flex-wrap gap-3 mt-4">
+
+                        <span class="bus-info-tag">
+                            Boarding Point - Laxmipur
+                        </span>
+
+                        <span class="bus-info-tag">
+                            Dropping Point - Bogura
+                        </span>
+
+                        <span class="bus-info-tag">
+                            Est. Time - 11 Hour
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- Fare Information -->
+                <div class="bus-fare">
+
+                    <img src="./images/fare.png" alt="Fare" class="w-10 mb-2">
+
+                    <h3 class="text-2xl font-extrabold text-[#030712]">
+                        550 Taka
+                    </h3>
+
+                    <p class="text-sm text-gray-500">
+                        Per Seat
+                    </p>
+
+                </div>
+
+            </div>
+            <!-- Seat Selection and Booking -->
+            
+            <div class="booking-container">
+
+                <!-- Seat Selection -->
+                <div class="seat-section">
+
+                    <h3 class="text-lg font-bold mb-5">
+                        Select Your Seat
+                    </h3>
+
+                    <!-- Seat Status -->
+                    <div class="seat-status flex items-center justify-between mb-6">
+
+                        <div class="flex items-center gap-2 text-sm text-gray-500">
+                            <img src="images/seat-gray.png" alt="Available" class="w-6">
+                            Available
+                        </div>
+
+                        <div class="flex items-center gap-2 text-sm text-[#1dd100]">
+                            <img src="images/seat-green-filled.png" alt="Selected" class="w-6">
+                            Selected
+                        </div>
+
+                    </div>
+
+                    <!-- Driver Position -->
+                    <div class="flex justify-end mb-5">
+                        <div class="bg-[#cccccc] rounded-lg p-3">
+                            <img src="./images/tabler-icon-steering-wheel.png" alt="Steering wheel" class="w-6">
+                        </div>
+                    </div>
+
+                    <!-- Seat Grid -->
+                    <div id="seat-container" class="seat-grid"></div>
+
+                </div>
+
+                <!-- Booking Summary -->
+                <div class="summary-section">
+
+                    <h3 class="text-lg font-bold mb-5">
+                        Selected Seats
+                    </h3>
+
+                    <!-- Selected Seat Table -->
+                    <div class="summary-table">
+
+                        <div class="summary-heading">
+                            <span>
+                                Seat
+                                <span id="selected-count" class="seat-count">0</span>
+                            </span>
+                            <span>Class</span>
+                            <span class="text-right">Price</span>
+                        </div>
+
+                        <div id="selected-seat-list"></div>
+
+                        <!-- Total Price -->
+                        <div class="summary-total">
+                            <span>Total Price</span>
+                            <span>BDT <span id="total-price">0</span></span>
+                        </div>
+
+                        <!-- Coupon Form -->
+                        <div id="coupon-form" class="coupon-form">
+                              <input
+                                  type="text"
+                                  id="coupon-input"
+                                  placeholder="Have any coupon?"
+                                  class="input input-bordered w-full min-w-0 text-sm border-0"
+                              >
+
+                              <button
+                                  type="button"
+                                  id="apply-coupon"
+                                  disabled
+                                  class="coupon-button"
+                              >
+                                  Apply
+                              </button>
+                        </div>
+
+                        <!-- Discount Price -->
+                        <div id="discount-row" class="summary-discount hidden">
+                            <span>Discount</span>
+                            <span> BDT <span id="discount-price">0</span></span>
+                        </div>
+
+                        <!-- Grand Total -->
+                        <div class="grand-total">
+                            <span>Grand Total</span>
+                            <span>BDT <span id="grand-total">0</span></span>
+                        </div>
+
+                    </div>
+
+                    <!-- Passenger Information -->
+                    <div class="passenger-form my-5">
+
+                        <div>
+                            <label for="passenger-name">
+                                Passenger Name*
+                            </label>
+
+                            <input
+                                type="text"
+                                id="passenger-name"
+                                placeholder="Enter your name"
+                                class="input input-bordered w-full text-sm"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="phone-number">
+                                Phone Number*
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="phone-number"
+                                placeholder="Enter your phone number"
+                                class="input input-bordered w-full text-sm"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="email-id">
+                                Email ID
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email-id"
+                                placeholder="Enter your email id"
+                                class="input input-bordered w-full text-sm"
+                            >
+                        </div>
+
+                    </div>
+
+                    <!-- Next Button -->
+                    <button
+                        type="button"
+                        id="next-button"
+                        disabled
+                        class="next-button"
+                    >
+                        Next
+                    </button>
+
+                    <!-- Booking Policies -->
+                    <div class="flex justify-center flex-wrap gap-5 mt-4 text-xs text-gray-500">
+
+                        <a href="#" class="underline">
+                            Terms and Conditions
+                        </a>
+
+                        <a href="#" class="underline">
+                            Cancellation Policy
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Success Modal -->
+
+    <div id="success-modal" class="success-modal">
+
+        <div class="success-content">
+
+            <img
+                src="./images/success.png"
+                alt="Booking Successful"
+                class="w-24 mx-auto mb-5"
+            >
+
+            <h2 class="text-2xl font-extrabold text-[#1dd100] mb-5">
+                SUCCESS
+            </h2>
+
+            <h3 class="text-lg font-bold text-[#030712] mb-4">
+                Thank you for Booking Our Bus Seats.
+            </h3>
+
+            <p class="text-sm text-gray-500 leading-6">
+                We are working hard to find the best service and deals for you.
+                Shortly you will find a confirmation in your email.
+            </p>
+
+            <button
+                type="button"
+                id="continue-button"
+                class="continue-button"
+            >
+                Continue
+            </button>
+
+        </div>
+
+    </div>    
 
   </main>
 
@@ -679,7 +1393,6 @@
         </div>
   </footer>
 
-  <!-- JavaScript for mobile navigation -->
   <script src="index.js"></script>
 </body>
 </html>
