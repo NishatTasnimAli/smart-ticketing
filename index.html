@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="P-Ticket makes your daily bus travel easier. Find your route and book your bus seats.">
+  <title>P-Ticket | End-to-End Travel</title>
+
+  <!-- Tailwind CSS and daisyUI -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Raleway:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <style>
+  * {
+    box-sizing: border-box;
+    }
+
+  html {
+    scroll-behavior: smooth;
+    }
+
+  body {
+    margin: 0;
+    color: #030712;
+    background: white;
+    font-family: 'Inter', sans-serif;
+    }
+
+  h1, h2, h3, .brand-name, .nav-link {
+    font-family: 'Raleway', sans-serif;
+    }
+
+  .page-width {
+    margin: auto;
+    }
+
+  /* Navbar */
+  .brand-name {
+    font-size: 22px;
+    font-weight: 900;
+    }
+
+  .nav-link {
+    color: #424242;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+    }
+
+  .nav-link:hover {
+    color: #1dd100;
+    }
+
+  /* Buttons */
+  .green-button {
+    border: 1px solid #1dd100;
+    background: #1dd100;
+    color: white;
+    font-weight: 700;
+    transition: 0.2s;
+    }
+
+  .green-button:hover {
+    background: #18b900;
+    transform: translateY(-1px);
+    }
+
+  /* Hero banner */
+  .hero-banner {
+    min-height: 450px;
+    padding: 42px 24px 120px;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    border-radius: 24px;
+    background: #17384a url('./images/banner.png') center / cover no-repeat;
+    }
+
+  .hero-title {
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.12;
+    }
+
+  .hero-title span {
+    color: #1dd100;
+    }
+
+  .hero-description {
+    max-width: 650px;
+    margin: 16px auto 22px;
+    color: #f1f1f1;
+    font-size: 14px;
+    line-height: 1.7;
+    }
+
+  /* Counter boxes */
+  .stats-wrap {
+    position: relative;
+    z-index: 2;
+    width: 85%;
+    margin: -42px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    }
+
+  .stat-card {
+    min-height: 94px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    border: 1px solid #d9f6d4;
+    border-bottom: 3px solid #83d978;
+    border-radius: 16px;
+    background: white;
+    }
+
+  .stat-card i {
+    color: #1dd100;
+    font-size: 30px;
+    }
+
+  .stat-number {
+    font-family: 'Inter', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    }
+
+  .stat-label {
+    color: #777;
+    font-size: 12px;
+    }
+
+  /* Best offers */
+  .section-title {
+    font-size: 40px;
+    font-weight: 700;
+    text-align: center;
+    }
+
+   .offers-section {
+    padding: 92px 0 78px;
+  }
+
+  .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-top: 38px;
+  }
+
+  .offer-card {
+      min-height: 165px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      color: #171717;
+  }
+
+  .offer-yellow {
+      background: #ffbd16;
+  }
+
+  .offer-pink {
+      background: #f78c9c;
+  }
+
+  .offer-copy {
+      padding: 24px 22px 24px 34px;
+  }
+
+  .offer-discount {
+      font-family: 'Inter', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+  }
+
+  .offer-subtitle {
+      font-size: 14px;
+      font-weight: 600;
+  }
+
+  .offer-expiry {
+      color: #4e4e4e;
+      font-size: 14px;
+  }
+
+  .offer-code {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-left: none;
+      padding-right: 30px;
+  }
+
+  .offer-code strong {
+      font-family: 'Raleway', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+  }
+
+  .offer-code span {
+      color: #555;
+      font-size: 12px;
+  }
+
+  .offer-divider {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 100%;
+    width: 30px;
+    object-fit: fill;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .offers-action {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+  }
+
+  .outline-button {
+      min-height: 44px;
+      padding: 0 28px;
+      border: 1px solid #1dd100;
+      border-radius: 8px;
+      background: white;
+      color: #159d00;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+  }
+
+  .outline-button:hover {
+      background: #f0ffed;
+  }
+
+  /* Footer */
+  .footer {
+    background: #030712;
+    color: white;
+
+    }
+
+  .footer-main {
+    padding: 48px 0 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+    }
+
+  .footer-description {
+    max-width: 290px;
+    margin-top: 12px;
+    color: #c3c5cc;
+    font-size: 13px;
+    line-height: 1.7;
+    }
+
+  .footer-app {
+    text-align: right;
+    }
+
+  .footer-app p {
+    font-family: 'Raleway', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    }
+
+  .playstore {
+    width: 150px;
+    height: auto;
+    }
+
+  .footer-bottom {
+    padding: 22px 0 26px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    border-top: 1px dashed #ffffff35;
+    color: #bfc2ca;
+    font-size: 11px;
+    }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px;
+    }
+
+  .footer-links a:hover {
+    color: #1dd100;
+    }
+
+  /* Tablet responsive */
+  @media (max-width: 768px) {
+
+    .page-width {
+      width: 94%;
+    }
+
+    .hero-banner {
+      min-height: 390px;
+      padding-top: 48px;
+      border-radius: 18px;
+    }
+
+    .stats-wrap {
+      width: 95%;
+      gap: 10px;
+      margin-top: -34px;
+    }
+
+    .stat-card {
+      min-height: 82px;
+      padding: 12px 6px;
+      flex-direction: column;
+      gap: 7px;
+      text-align: center;
+    }
+
+    .stat-card i {
+      font-size: 23px;
+    }
+
+    .stat-number {
+      font-size: 22px;
+    }
+
+    .stat-label {
+      font-size: 10px;
+    }
+
+    .offers-section {
+      padding-top: 72px;
+    }
+
+    .offer-card {
+      min-height: 145px;
+    }
+
+    .offer-copy {
+      padding: 18px 12px 18px 20px;
+    }
+
+    .offer-code strong {
+      font-size: 19px;
+    }
+
+    .footer-main {
+      padding: 38px 0 30px;
+    }
+  }
+
+  /* Mobile responsive */
+  @media (max-width: 560px) {
+
+    .page-width {
+      width: 92%;
+    }
+
+    .brand-name {
+      font-size: 20px;
+    }
+
+    .desktop-nav {
+      display: none;
+    }
+
+    .mobile-menu {
+      display: block;
+    }
+
+    .mobile-nav.is-open {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    #menu-toggle:checked ~ .mobile-nav {
+        display: flex;
+    }
+
+    .hero-banner {
+      min-height: 340px;
+      padding: 38px 16px 95px;
+      border-radius: 14px;
+    }
+
+    .hero-title {
+      font-size: 31px;
+    }
+
+    .hero-description {
+      margin: 12px auto 18px;
+      font-size: 12px;
+    }
+
+    .stats-wrap {
+      width: 98%;
+      gap: 7px;
+      margin-top: -28px;
+    }
+
+    .stat-card {
+      min-height: 78px;
+      padding: 10px 4px;
+      border-radius: 11px;
+    }
+
+    .stat-card i {
+      font-size: 19px;
+    }
+
+    .stat-number {
+      font-size: 17px;
+    }
+
+    .stat-label {
+      font-size: 9px;
+    }
+
+    .offers-section {
+      padding: 64px 0 58px;
+    }
+
+    .offer-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 25px;
+    }
+
+    .offer-card {
+      min-height: 135px;
+    }
+
+    .offer-discount {
+      font-size: 26px;
+    }
+
+    .offer-code strong {
+      font-size: 22px;
+    }
+
+    .footer-main {
+      padding: 36px 0 28px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 28px;
+    }
+
+    .footer-app {
+      text-align: left;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      gap: 16px;
+      line-height: 1.6;
+    }
+
+    .footer-links {
+      gap: 12px 20px;
+    }
+  }
+  </style>
+</head>
+<body>
+   
+  <!-- Header Section -->
+  <header class="max-w-6xl mx-auto px-5">
+
+        <!-- Mobile Menu Toggle -->
+        <input type="checkbox" id="menu-toggle" class="hidden">
+
+        <!-- Main Navbar -->
+        <div class="grid grid-cols-[auto_1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center min-h-20 gap-3">
+
+            <!-- Mobile Hamburger -->
+            <label for="menu-toggle"
+                class="md:hidden cursor-pointer text-xl text-[#030712]">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </label>
+
+            <!-- Website Logo -->
+            <a href="#home"
+                class="text-xl md:text-2xl font-extrabold text-[#030712] justify-self-center md:justify-self-start">
+                Nova-Ticket
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-7">
+
+                <a href="#home" class="text-sm text-[#030712] hover:text-[#1dd100]">
+                    Home
+                </a>
+
+                <a href="#about" class="text-sm text-[#030712] hover:text-[#1dd100]">
+                    About
+                </a>
+
+                <a href="#destination" class="text-sm text-[#030712] hover:text-[#1dd100]">
+                    Destination
+                </a>
+
+                <a href="#search" class="text-sm text-[#030712] hover:text-[#1dd100]">
+                    Search
+                </a>
+
+            </nav>
+
+            <!-- Bus Button -->
+            <div class="flex items-center justify-end">
+
+                <a href="#ticket"
+                    class="flex items-center gap-2 bg-[#e8fbe6] hover:bg-[#d6f7d2] text-[#1dd100] border border-[#1dd100]/30 rounded-lg px-5 py-3 text-sm font-medium">
+                    <span>Bus</span>
+                    <img src="images/bus-icon.png" alt="bus-icon" class="w-5 h-5">
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Mobile Navigation -->
+        <nav class="mobile-nav hidden flex-col gap-4 pb-5 md:hidden">
+
+            <a href="#home" class="text-sm text-[#030712] hover:text-[#1dd100]">
+                Home
+            </a>
+
+            <a href="#about" class="text-sm text-[#030712] hover:text-[#1dd100]">
+                About
+            </a>
+
+            <a href="#destination" class="text-sm text-[#030712] hover:text-[#1dd100]">
+                Destination
+            </a>
+
+            <a href="#search" class="text-sm text-[#030712] hover:text-[#1dd100]">
+                Search
+            </a>
+
+        </nav>
+
+  </header>
+
+  <main>
+    <!-- Hero banner section -->
+    <section id="home" class="max-w-6xl page-width">
+      <div class="hero-banner">
+        <div>
+          <h1 class="hero-title">End-to-End Travel with<br><span>Nova Paribahan</span></h1>
+          <p class="hero-description">Book your bus tickets online with ease. Choose your destination, select your preferred seats, and enjoy a comfortable journey with P-Ticket.</p>
+          <a href="#paribahan-section" class="btn rounded-lg px-8 normal-case green-button">Buy Tickets</a>
+        </div>
+      </div>
+
+      <!-- Counter box section -->
+      <div class="stats-wrap" id="about">
+        <article class="stat-card">
+          <img src="images/people.png" alt="people-icon" class="w-12 h-12">
+          <div><p class="stat-number">500K+</p><p class="stat-label">Registered users</p></div>
+        </article>
+        <article class="stat-card">
+          <img src="images/ticket-cupon.png" alt="ticket-cupon-icon" class="w-12 h-12">
+          <div><p class="stat-number">1.7 lacks</p><p class="stat-label">Tickets sold</p></div>
+        </article>
+        <article class="stat-card">
+          <img src="images/stoppage.png" alt="stoppage-icon" class="w-12 h-12">
+          <div><p class="stat-number">80K+</p>
+          <p class="stat-label">Rental partners</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Best offers section -->
+    <section id="offers" class="max-w-6xl page-width offers-section">
+      <h2 class="section-title">Best offers for you</h2>
+      <div class="offer-grid">
+        <article class="offer-card offer-yellow">
+          <div class="offer-copy">
+            <h3 class="offer-discount">15% OFF</h3>
+            <p class="offer-subtitle">on your next purchase</p>
+            <p class="offer-expiry">use by January 2027</p>
+          </div>
+          <div class="offer-code"><strong>NEW15</strong><span>Coupon Code</span></div>
+          <img src="images/cupon-devider.png" alt="" class="offer-divider">
+        </article>
+        <article class="offer-card offer-pink">
+          <div class="offer-copy">
+            <h3 class="offer-discount">20% OFF</h3>
+            <p class="offer-subtitle">on your next purchase</p>
+            <p class="offer-expiry">use by January 2027</p>
+          </div>
+          <div class="offer-code"><strong>Couple 20</strong><span>Coupon Code</span></div>
+          <img src="images/cupon-devider.png" alt="" class="offer-divider">
+        </article>
+      </div>
+      <div class="offers-action">
+        <button class="outline-button" type="button">See All Offers</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer section -->
+  <footer id="destination" class="bg-[#030712] text-white py-10">
+
+        <div class="max-w-6xl mx-auto px-5">
+            <!-- Footer Main -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 py-10">
+                <!-- Website Logo and Description -->
+                <div>
+                    <a href="#home" class="text-2xl font-extrabold text-white">
+                        Nova-Ticket
+                    </a>
+                    <p class="text-sm text-gray-400 mt-2 max-w-xs">
+                        Nova-Ticket is a digital platform to make your
+                        <br>daily commuting better.
+                    </p>
+                </div>
+                <!-- App Download -->
+                <div class="flex flex-col gap-3 md:items-end">
+                  <p class="text-sm font-medium">Download our app</p>
+                  <a href="#"
+                      class="flex items-center gap-3 border border-gray-500 rounded-lg px-4 py-2 hover:border-white transition">
+                      <img src="./images/playstore.png" alt="Google Play" class="w-7 h-7">
+                      <div>
+                          <p class="text-[9px] text-gray-300">GET IT ON</p>
+                          <p class="text-base font-semibold text-white">Google Play</p>
+                      </div>
+                  </a>
+            </div>
+            </div>
+            <!-- Footer Divider -->
+            <div class="border-t border-dashed border-gray-700"></div>
+            <!-- Footer Bottom -->
+            <div class="flex flex-col md:flex-row justify-between items-center gap-5 py-5">
+                <!-- Copyright -->
+                <p class="text-sm text-gray-400 text-center md:text-left">
+                    @all rights reserved, Nova-Ticket services limited.2026
+                </p>
+                <!-- Footer Links -->
+                <nav class="flex flex-wrap justify-center gap-x-6 gap-y-3 text-xs text-gray-300">
+                    <a href="#" class="hover:text-[#1dd100] transition">
+                        Terms &amp; condition
+                    </a>
+                    <a href="#" class="hover:text-[#1dd100] transition">
+                        Return &amp; refund policy
+                    </a>
+                    <a href="#" class="hover:text-[#1dd100] transition">
+                        Privacy policy
+                    </a>
+                </nav>
+            </div>
+        </div>
+  </footer>
+
+  <!-- JavaScript for mobile navigation -->
+  <script src="index.js"></script>
+</body>
+</html>
