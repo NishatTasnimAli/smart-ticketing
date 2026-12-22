@@ -204,7 +204,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
 
-        // Reset current passenger's booking
+        // Resetscurrent passenger's booking
         selectedSeats.length = 0;
         discountRate = 0;
         couponApplied = false;
